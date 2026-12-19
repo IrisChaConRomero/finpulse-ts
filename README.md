@@ -1,5 +1,7 @@
 # FinPulse · Control Financiero en React & TypeScript
 
+**Demo en producción:** [https://finpulse-ts-iris.onrender.com/](https://finpulse-ts-iris.onrender.com/)
+
 Aplicación SPA desarrollada con **React 18**, **TypeScript (strict mode)** y **Vite**, enfocada en el seguimiento de ingresos, gastos por categoría, cálculo de tasa de ahorro y exportación a CSV.
 
 ## Stack Técnico
