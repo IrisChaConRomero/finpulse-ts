@@ -33,7 +33,6 @@ body {
 
 .header {
   position: relative;
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; flex-wrap: wrap;
   padding: 1.8rem 2rem;
   background: var(--paper-2);
   border: 1.5px solid var(--ink);
@@ -42,7 +41,7 @@ body {
   margin-bottom: 1.6rem;
   overflow: hidden;
 }
-.header-main { min-width: 0; flex: 1 1 520px; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; flex-wrap: wrap; }
 .header::after {
   content: '';
   position: absolute; top: 0; right: 0; width: 150px; height: 150px;
