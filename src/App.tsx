@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { SEED_TRANSACTIONS } from './data/seed';
 import { Category, Transaction, TransactionType } from './types/finance';
 import {
@@ -41,6 +41,68 @@ export function App() {
   const [type, setType] = useState<TransactionType>('expense');
   const [category, setCategory] = useState<Category>('Alimentación');
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const asciiRef = useRef<HTMLPreElement | null>(null);
+
+  useEffect(() => {
+    const el = asciiRef.current;
+    if (!el) return;
+    const COLS = 44;
+    const ROWS = 18;
+    const ramp = ' .:-=+*#%@';
+    const canvas = document.createElement('canvas');
+    canvas.width = COLS;
+    canvas.height = ROWS;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, COLS, ROWS);
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.save();
+    ctx.scale(1, 0.55);
+    ctx.font = `800 ${ROWS * 1.55}px system-ui, sans-serif`;
+    ctx.fillText('</>', COLS / 2, (ROWS / 0.55) / 2 + 1);
+    ctx.restore();
+
+    const data = ctx.getImageData(0, 0, COLS, ROWS).data;
+    const grid: number[][] = [];
+    for (let y = 0; y < ROWS; y++) {
+      const row: number[] = [];
+      for (let x = 0; x < COLS; x++) row.push(data[(y * COLS + x) * 4] / 255);
+      grid.push(row);
+    }
+
+    let raf = 0;
+    let last = 0;
+    const render = (t: number) => {
+      if (t - last > 95) {
+        last = t;
+        let html = '';
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            const v = grid[y][x];
+            if (v < 0.05) {
+              html += Math.random() < 0.015 ? '<span class="warm">·</span>' : ' ';
+              continue;
+            }
+            const wave = Math.sin((x + y * 1.6) * 0.2 - t * 0.003);
+            const idx = Math.min(ramp.length - 1, Math.max(1, Math.round(v * (ramp.length - 1) - (wave > 0.85 ? 2 : 0))));
+            const ch = Math.random() < 0.015 ? '01'[Math.floor(Math.random() * 2)] : ramp[idx];
+            if (wave > 0.92) html += `<span class="hot">${ch}</span>`;
+            else if (wave > 0.8) html += `<span class="warm">${ch}</span>`;
+            else html += ch;
+          }
+          html += '\n';
+        }
+        el.innerHTML = html;
+      }
+      raf = requestAnimationFrame(render);
+    };
+    raf = requestAnimationFrame(render);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   useEffect(() => {
     try {
@@ -103,6 +165,17 @@ export function App() {
           Exportar CSV ({filtered.length})
         </button>
       </header>
+
+      <div className="marquee" aria-label="Rótulo interactivo">
+        <div className="marquee-track">
+          <ul className="marquee-list">
+            <li>React 18</li><li>TypeScript Strict</li><li>Vitest 5/5</li><li>Balance en tiempo real</li><li>Exportación CSV</li><li>CI/CD</li>
+          </ul>
+          <ul className="marquee-list" aria-hidden="true">
+            <li>React 18</li><li>TypeScript Strict</li><li>Vitest 5/5</li><li>Balance en tiempo real</li><li>Exportación CSV</li><li>CI/CD</li>
+          </ul>
+        </div>
+      </div>
 
       <section className="kpi-grid" aria-label="Resumen financiero">
         <article className="kpi-card">
@@ -259,6 +332,18 @@ export function App() {
           )}
         </section>
       </main>
+
+      <footer className="ascii-footer">
+        <div>
+          <span className="badge">Iris Chacón · Full Stack Developer</span>
+          <h3>FinPulse TS en producción</h3>
+          <p>Pasa el cursor por el rótulo superior para pausarlo o explora el código fuente en GitHub.</p>
+          <a href="https://github.com/IrisChaConRomero/finpulse-ts" target="_blank" rel="noopener noreferrer" className="btn-primary inline-btn">
+            Ver repositorio en GitHub &rarr;
+          </a>
+        </div>
+        <pre className="ascii" ref={asciiRef} aria-hidden="true" />
+      </footer>
     </div>
   );
 }
