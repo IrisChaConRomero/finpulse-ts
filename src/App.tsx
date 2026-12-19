@@ -156,8 +156,17 @@ export function App() {
   return (
     <div className="app">
       <header className="header">
-        <div>
-          <span className="badge">React 18 · TypeScript · Vitest</span>
+        <div className="header-main">
+          <div className="marquee" aria-label="Rótulo interactivo">
+            <div className="marquee-track">
+              <ul className="marquee-list">
+                <li>React 18</li><li>TypeScript Strict</li><li>Vitest 5/5</li><li>Balance en tiempo real</li><li>Exportación CSV</li><li>CI/CD</li>
+              </ul>
+              <ul className="marquee-list" aria-hidden="true">
+                <li>React 18</li><li>TypeScript Strict</li><li>Vitest 5/5</li><li>Balance en tiempo real</li><li>Exportación CSV</li><li>CI/CD</li>
+              </ul>
+            </div>
+          </div>
           <h1>FinPulse</h1>
           <p className="subtitle">Control financiero personal con analítica por categoría y exportación CSV.</p>
         </div>
@@ -165,17 +174,6 @@ export function App() {
           Exportar CSV ({filtered.length})
         </button>
       </header>
-
-      <div className="marquee" aria-label="Rótulo interactivo">
-        <div className="marquee-track">
-          <ul className="marquee-list">
-            <li>React 18</li><li>TypeScript Strict</li><li>Vitest 5/5</li><li>Balance en tiempo real</li><li>Exportación CSV</li><li>CI/CD</li>
-          </ul>
-          <ul className="marquee-list" aria-hidden="true">
-            <li>React 18</li><li>TypeScript Strict</li><li>Vitest 5/5</li><li>Balance en tiempo real</li><li>Exportación CSV</li><li>CI/CD</li>
-          </ul>
-        </div>
-      </div>
 
       <section className="kpi-grid" aria-label="Resumen financiero">
         <article className="kpi-card">
